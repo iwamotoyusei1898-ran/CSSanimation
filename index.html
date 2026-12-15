@@ -7,209 +7,139 @@
 <title>CSSアニメーション図鑑</title>
 
 <style>
-/* =========================
-   基本設定
-========================= */
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    font-family: "Meiryo", "Yu Gothic", sans-serif;
-    background: #ffffff;
-    color: #111111;
-    padding: 55px 7%;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    background: #f5f5f5;
+    color: #222;
     line-height: 1.8;
 }
 
-.container {
-    max-width: 1200px;
-    margin: auto;
-}
-
-/* =========================
-   ヘッダー
-========================= */
 header {
-    padding-bottom: 40px;
-    border-bottom: 1px solid #dddddd;
-    margin-bottom: 55px;
-}
-
-.eyebrow {
-    font-size: 11px;
-    letter-spacing: 3px;
-    color: #888888;
-    margin-bottom: 18px;
+    padding: 70px 20px 55px;
+    text-align: center;
+    background: #111;
+    color: white;
 }
 
 header h1 {
-    font-size: clamp(36px, 7vw, 70px);
-    font-weight: 800;
-    letter-spacing: -3px;
-    line-height: 1.2;
-}
-
-header h1 span {
-    color: #888888;
+    font-size: clamp(30px, 5vw, 48px);
+    letter-spacing: 3px;
+    margin-bottom: 15px;
 }
 
 header p {
-    margin-top: 22px;
-    font-size: 14px;
-    color: #666666;
+    color: #ccc;
+    font-size: 15px;
 }
 
-/* =========================
-   図鑑の説明
-========================= */
+main {
+    width: min(1100px, 92%);
+    margin: 50px auto;
+}
+
 .intro {
-    margin-bottom: 45px;
-    padding: 25px 28px;
-    background: #f5f5f5;
-    border-left: 4px solid #111111;
+    background: white;
+    padding: 30px;
+    border-left: 5px solid #222;
+    margin-bottom: 40px;
+    border-radius: 5px;
 }
 
 .intro h2 {
-    font-size: 19px;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
 }
 
-.intro p {
-    font-size: 13px;
-    color: #555555;
-}
-
-/* =========================
-   セクション見出し
-========================= */
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-}
-
-.section-heading h2 {
-    font-size: 21px;
-}
-
-.section-heading span {
-    font-size: 11px;
-    color: #888888;
-}
-
-/* =========================
-   カード一覧
-========================= */
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 17px;
-}
-
-.card {
-    background: #f5f5f5;
-    border: 1px solid #eeeeee;
-    padding: 23px 19px;
-    min-height: 375px;
+.animation-list {
     display: flex;
     flex-direction: column;
-    transition: background 0.3s ease,
-                color 0.3s ease,
-                transform 0.3s ease;
+    gap: 28px;
 }
 
-.card:hover {
-    background: #111111;
-    color: #ffffff;
-    transform: translateY(-5px);
+.animation-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
-.card-number {
-    font-size: 11px;
-    color: #888888;
-    letter-spacing: 2px;
+.item-heading {
+    padding: 22px 28px 10px;
 }
 
-.card h3 {
-    font-size: 18px;
-    margin-top: 13px;
+.item-heading h2 {
+    font-size: 23px;
+    margin-bottom: 5px;
 }
 
-.card-description {
-    font-size: 12px;
-    color: #666666;
-    margin-top: 8px;
-    min-height: 48px;
+.item-heading p {
+    color: #666;
+    font-size: 14px;
 }
 
-.card:hover .card-description {
-    color: #cccccc;
-}
-
-/* =========================
-   アニメーション見本
-========================= */
-.demo {
-    height: 115px;
+.sample-area {
+    margin: 15px 28px;
+    height: 230px;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    margin: 10px 0;
+    justify-content: center;
     overflow: hidden;
 }
 
 .sample {
-    width: 58px;
-    height: 58px;
-    background: #111111;
-    color: #ffffff;
+    width: 95px;
+    height: 95px;
+    background: #222;
+    color: white;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 10px;
     font-weight: bold;
-    border-radius: 4px;
+    border-radius: 8px;
+    font-size: 14px;
 }
 
-/* =========================
-   CSSプロパティ説明
-========================= */
-.property-title {
-    font-size: 11px;
-    font-weight: bold;
-    margin-top: 5px;
+.description {
+    padding: 5px 28px 25px;
+}
+
+.description h3 {
+    font-size: 16px;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.description p {
+    color: #555;
+    font-size: 14px;
 }
 
 .property {
-    font-family: monospace;
-    font-size: 10px;
-    color: #666666;
-    padding: 7px 0;
-    border-bottom: 1px solid #dddddd;
+    display: inline-block;
+    background: #eee;
+    color: #222;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin: 5px 5px 0 0;
 }
 
-.card:hover .property {
-    color: #cccccc;
-    border-color: #555555;
+code {
+    background: #eee;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
 }
 
-.explanation {
-    font-size: 11px;
-    color: #666666;
-    margin-top: 10px;
-}
-
-.card:hover .explanation {
-    color: #cccccc;
-}
-
-/* =========================
-   01 フェードイン
-========================= */
+/* 1. フェードイン */
 .fade {
     animation: fadeIn 2s ease-in-out infinite alternate;
 }
@@ -219,33 +149,27 @@ header p {
     to { opacity: 1; }
 }
 
-/* =========================
-   02 スライドイン
-========================= */
+/* 2. スライドイン */
 .slide {
-    animation: slideIn 0.8s ease-in-out infinite alternate;
+    animation: slideIn 1.2s ease-in-out infinite alternate;
 }
 
 @keyframes slideIn {
-    from { transform: translateX(-30px); }
-    to { transform: translateX(30px); }
+    from { transform: translateX(-100px); }
+    to { transform: translateX(100px); }
 }
 
-/* =========================
-   03 バウンド
-========================= */
+/* 3. バウンド */
 .bounce {
     animation: bounce 1s ease-in-out infinite;
 }
 
 @keyframes bounce {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-30px); }
+    50% { transform: translateY(-65px); }
 }
 
-/* =========================
-   04 回転
-========================= */
+/* 4. 回転 */
 .rotate {
     animation: rotate 3s linear infinite;
 }
@@ -255,191 +179,114 @@ header p {
     to { transform: rotate(360deg); }
 }
 
-/* =========================
-   05 拡大・縮小
-========================= */
+/* 5. 拡大・縮小 */
 .scale {
     animation: scale 1.5s ease-in-out infinite alternate;
 }
 
 @keyframes scale {
     from { transform: scale(0.6); }
-    to { transform: scale(1.2); }
+    to { transform: scale(1.4); }
 }
 
-/* =========================
-   06 色の変化
-========================= */
+/* 6. 色の変化 */
 .color {
     animation: colorChange 3s ease-in-out infinite alternate;
 }
 
 @keyframes colorChange {
-    0% { background: #111111; }
-    50% { background: #777777; }
-    100% { background: #dddddd; }
+    0% { background: #222; }
+    50% { background: #777; }
+    100% { background: #bbb; }
 }
 
-/* =========================
-   07 ホバー
-========================= */
+/* 7. ホバー */
 .hover-sample {
-    transition: transform 0.4s ease,
-                background 0.4s ease,
-                border-radius 0.4s ease;
-    cursor: pointer;
+    transition: transform 0.4s, background 0.4s, border-radius 0.4s;
 }
 
 .hover-sample:hover {
-    transform: scale(1.25) rotate(10deg);
-    background: #777777;
+    transform: scale(1.3) rotate(10deg);
+    background: #777;
     border-radius: 50%;
 }
 
-/* =========================
-   08 ローディング
-========================= */
+/* 8. ローディング */
 .loading {
-    width: 52px;
-    height: 52px;
-    border: 5px solid #dddddd;
-    border-top-color: #111111;
+    width: 75px;
+    height: 75px;
+    background: transparent;
+    border: 9px solid #ccc;
+    border-top: 9px solid #222;
     border-radius: 50%;
     animation: loading 1s linear infinite;
 }
 
 @keyframes loading {
+    from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
 }
 
-/* =========================
-   速度変更の解説
-========================= */
-.guide {
-    margin-top: 60px;
-    padding: 32px;
-    border: 1px solid #dddddd;
+.speed-guide {
+    margin-top: 45px;
+    padding: 30px;
+    background: #222;
+    color: white;
+    border-radius: 10px;
 }
 
-.guide h2 {
-    font-size: 23px;
-    margin-bottom: 15px;
-}
-
-.guide p {
-    font-size: 13px;
-    color: #555555;
+.speed-guide h2 {
     margin-bottom: 12px;
 }
 
-.guide code {
-    background: #eeeeee;
-    color: #111111;
-    padding: 3px 7px;
-    font-family: monospace;
+.speed-guide p {
+    color: #ddd;
+    margin-bottom: 10px;
 }
 
-.speed-code {
-    padding: 18px;
-    margin: 18px 0;
-    background: #111111;
-    color: #ffffff;
-    overflow-x: auto;
-    font-family: monospace;
-    font-size: 12px;
+.speed-guide code {
+    color: #222;
 }
 
-.speed-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.speed-item {
-    padding: 15px;
-    background: #f3f3f3;
-    text-align: center;
-}
-
-.speed-item strong {
-    display: block;
-    font-size: 20px;
-}
-
-.speed-item span {
-    font-size: 11px;
-    color: #666666;
-}
-
-/* =========================
-   まとめ
-========================= */
-.summary {
-    margin-top: 45px;
-}
-
-.summary h2 {
-    font-size: 22px;
-    margin-bottom: 15px;
-}
-
-.summary p {
-    font-size: 13px;
-    color: #555555;
-}
-
-/* =========================
-   フッター
-========================= */
 footer {
+    text-align: center;
+    padding: 30px;
+    background: #111;
+    color: #aaa;
+    font-size: 13px;
     margin-top: 60px;
-    padding-top: 20px;
-    border-top: 1px solid #dddddd;
-    display: flex;
-    justify-content: space-between;
-    color: #888888;
-    font-size: 11px;
 }
 
-/* =========================
-   スマートフォン対応
-========================= */
-@media (max-width: 950px) {
-    .gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 550px) {
-    body {
-        padding: 30px 16px;
+@media (max-width: 600px) {
+    header {
+        padding: 45px 15px;
     }
 
-    .gallery {
-        grid-template-columns: 1fr;
+    main {
+        width: 94%;
+        margin: 25px auto;
     }
 
-    .guide {
-        padding: 20px;
+    .item-heading {
+        padding: 18px 18px 5px;
     }
 
-    .speed-list {
-        grid-template-columns: 1fr;
+    .sample-area {
+        margin: 12px 18px;
+        height: 190px;
     }
 
-    header h1 {
-        letter-spacing: -2px;
+    .description {
+        padding: 5px 18px 22px;
+    }
+
+    .intro, .speed-guide {
+        padding: 22px;
     }
 }
 
-/* =========================
-   動きを減らす設定
-========================= */
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
@@ -450,258 +297,286 @@ footer {
 
 <body>
 
-<div class="container">
-
 <header>
-    <div class="eyebrow">CSS学習プロジェクト / アニメーション図鑑</div>
-
-    <h1>
-        CSSアニメーション<br>
-        <span>図鑑。</span>
-    </h1>
-
-    <p>
-        CSSで作る動きの仕組みを学ぼう。<br>
-        8種類のアニメーションを、実際の動きと解説で紹介します。
-    </p>
+    <h1>CSSアニメーション図鑑</h1>
+    <p>CSSで作る、さまざまな動きの仕組み</p>
 </header>
 
+<main>
+
 <section class="intro">
-    <h2>この図鑑について</h2>
+    <h2>アニメーションとは？</h2>
     <p>
-        Webサイトでは、文字が現れたり、画像が動いたり、
-        ボタンの色が変わったりする演出が使われています。
-        これらの多くはCSSアニメーションで実現できます。
-        この図鑑では、代表的な8種類の動きを実際に確認しながら、
-        使われているCSSの仕組みを学習できます。
+        アニメーションとは、文字や図形などに動きをつける技術です。
+        CSSを使うことで、JavaScriptを使わなくても、
+        透明になったり、移動したり、回転したりする表現を作れます。
+        ここでは、代表的な8種類の動きを紹介します。
     </p>
 </section>
 
-<div class="section-heading">
-    <h2>アニメーション一覧</h2>
-    <span>全8種類</span>
-</div>
+<section class="animation-list">
 
-<section class="gallery">
+<!-- 1 -->
+<article class="animation-item">
+    <div class="item-heading">
+        <h2>1. フェードイン</h2>
+        <p>透明な状態から、少しずつ表示される動き</p>
+    </div>
 
-    <!-- 01 -->
-    <article class="card">
-        <span class="card-number">01 / 基本の動き</span>
-        <h3>フェードイン</h3>
-        <p class="card-description">
-            透明な状態から、徐々にはっきりと表示されるアニメーションです。
-            画面に自然に登場させたいときに使います。
-        </p>
-        <div class="demo">
-            <div class="sample fade">見本</div>
-        </div>
-        <div class="property-title">使用したCSS</div>
-        <div class="property">opacity / animation</div>
-        <p class="explanation">
-            opacityは透明度を指定します。
-            0は完全に透明、1は完全に表示された状態です。
-        </p>
-    </article>
+    <div class="sample-area">
+        <div class="sample fade">表示</div>
+    </div>
 
-    <!-- 02 -->
-    <article class="card">
-        <span class="card-number">02 / 移動する動き</span>
-        <h3>スライドイン</h3>
-        <p class="card-description">
-            要素が左右に移動するアニメーションです。
-            文字や画像を横から登場させる演出に利用できます。
+    <div class="description">
+        <h3>どのような動き？</h3>
+        <p>
+            最初は透明で見えない状態から、時間が経つにつれて
+            徐々にはっきりと表示されます。
+            ページを開いたときのタイトルや画像の表示などに使われます。
         </p>
-        <div class="demo">
-            <div class="sample slide">見本</div>
-        </div>
-        <div class="property-title">使用したCSS</div>
-        <div class="property">transform / translateX()</div>
-        <p class="explanation">
-            translateXは横方向の移動距離を指定します。
-            マイナスは左、プラスは右に移動します。
+        <h3>使用したCSS</h3>
+        <span class="property">opacity</span>
+        <span class="property">animation</span>
+        <span class="property">@keyframes</span>
+        <h3>ポイント</h3>
+        <p>
+            <code>opacity: 0</code> は透明、
+            <code>opacity: 1</code> は完全に表示された状態です。
         </p>
-    </article>
+    </div>
+</article>
 
-    <!-- 03 -->
-    <article class="card">
-        <span class="card-number">03 / 跳ねる動き</span>
-        <h3>バウンド</h3>
-        <p class="card-description">
-            上下に跳ねるように動くアニメーションです。
-            ボールや通知アイコンなどの演出に適しています。
-        </p>
-        <div class="demo">
-            <div class="sample bounce">見本</div>
-        </div>
-        <div class="property-title">使用したCSS</div>
-        <div class="property">transform / translateY()</div>
-        <p class="explanation">
-            translateYは上下方向の移動距離を指定します。
-            マイナスの値を使うと上方向に移動します。
-        </p>
-    </article>
+<!-- 2 -->
+<article class="animation-item">
+    <div class="item-heading">
+        <h2>2. スライドイン</h2>
+        <p>左右に移動する動き</p>
+    </div>
 
-    <!-- 04 -->
-    <article class="card">
-        <span class="card-number">04 / 回転する動き</span>
-        <h3>回転</h3>
-        <p class="card-description">
-            要素が中心を基準に回転するアニメーションです。
-            アイコンや装飾などに使用できます。
-        </p>
-        <div class="demo">
-            <div class="sample rotate">見本</div>
-        </div>
-        <div class="property-title">使用したCSS</div>
-        <div class="property">transform / rotate()</div>
-        <p class="explanation">
-            rotateは回転する角度を指定します。
-            360度で1回転します。
-        </p>
-    </article>
+    <div class="sample-area">
+        <div class="sample slide">移動</div>
+    </div>
 
-    <!-- 05 -->
-    <article class="card">
-        <span class="card-number">05 / 大きさの変化</span>
-        <h3>拡大・縮小</h3>
-        <p class="card-description">
-            要素が大きくなったり、小さくなったりする動きです。
-            注目してほしいボタンなどに使えます。
+    <div class="description">
+        <h3>どのような動き？</h3>
+        <p>
+            図形が左から右へ移動します。
+            メニューや見出し、画像などを画面に登場させるときに便利です。
         </p>
-        <div class="demo">
-            <div class="sample scale">見本</div>
-        </div>
-        <div class="property-title">使用したCSS</div>
-        <div class="property">transform / scale()</div>
-        <p class="explanation">
-            scaleは要素の大きさを倍率で指定します。
-            1は元の大きさ、2は2倍の大きさです。
+        <h3>使用したCSS</h3>
+        <span class="property">transform</span>
+        <span class="property">translateX()</span>
+        <span class="property">animation</span>
+        <h3>ポイント</h3>
+        <p>
+            <code>translateX()</code> を使うと横方向に移動できます。
+            マイナスの値で左へ、プラスの値で右へ移動します。
         </p>
-    </article>
+    </div>
+</article>
 
-    <!-- 06 -->
-    <article class="card">
-        <span class="card-number">06 / 色の変化</span>
-        <h3>色の変化</h3>
-        <p class="card-description">
-            背景色が時間とともに変化するアニメーションです。
-            背景やボタンの演出などに使えます。
-        </p>
-        <div class="demo">
-            <div class="sample color">見本</div>
-        </div>
-        <div class="property-title">使用したCSS</div>
-        <div class="property">background / @keyframes</div>
-        <p class="explanation">
-            backgroundで背景色を指定します。
-            複数の色を設定することで段階的に変化します。
-        </p>
-    </article>
+<!-- 3 -->
+<article class="animation-item">
+    <div class="item-heading">
+        <h2>3. バウンド</h2>
+        <p>上下に跳ねる動き</p>
+    </div>
 
-    <!-- 07 -->
-    <article class="card">
-        <span class="card-number">07 / マウス操作</span>
-        <h3>ホバー</h3>
-        <p class="card-description">
-            マウスカーソルを要素の上に乗せると変化します。
-            ボタンやメニューの操作を分かりやすくできます。
-        </p>
-        <div class="demo">
-            <div class="sample hover-sample">触れてみて</div>
-        </div>
-        <div class="property-title">使用したCSS</div>
-        <div class="property">:hover / transition / transform</div>
-        <p class="explanation">
-            :hoverはマウスが乗ったときの状態を指定します。
-            transitionは変化を滑らかにします。
-        </p>
-    </article>
+    <div class="sample-area">
+        <div class="sample bounce">跳ねる</div>
+    </div>
 
-    <!-- 08 -->
-    <article class="card">
-        <span class="card-number">08 / 読み込み表示</span>
-        <h3>ローディング</h3>
-        <p class="card-description">
-            データの読み込み中であることを表現します。
-            Webサイトやアプリの待ち時間に使われます。
+    <div class="description">
+        <h3>どのような動き？</h3>
+        <p>
+            図形が上に跳ね上がり、元の位置に戻る動きを繰り返します。
+            ボタンや注目してほしい案内などに使えます。
         </p>
-        <div class="demo">
-            <div class="loading"></div>
-        </div>
-        <div class="property-title">使用したCSS</div>
-        <div class="property">border / border-radius / rotate()</div>
-        <p class="explanation">
-            円形の枠線の一部だけ色を変え、
-            回転させることで読み込み中の表示を作ります。
+        <h3>使用したCSS</h3>
+        <span class="property">transform</span>
+        <span class="property">translateY()</span>
+        <span class="property">@keyframes</span>
+        <h3>ポイント</h3>
+        <p>
+            <code>translateY(-65px)</code> は上方向への移動です。
+            数値を大きくすると、より高く跳ねます。
         </p>
-    </article>
+    </div>
+</article>
+
+<!-- 4 -->
+<article class="animation-item">
+    <div class="item-heading">
+        <h2>4. 回転</h2>
+        <p>その場でくるくる回る動き</p>
+    </div>
+
+    <div class="sample-area">
+        <div class="sample rotate">回転</div>
+    </div>
+
+    <div class="description">
+        <h3>どのような動き？</h3>
+        <p>
+            図形が中心を軸にして回転します。
+            アイコンや装飾、読み込み中の表示などに使われます。
+        </p>
+        <h3>使用したCSS</h3>
+        <span class="property">transform</span>
+        <span class="property">rotate()</span>
+        <span class="property">animation</span>
+        <h3>ポイント</h3>
+        <p>
+            <code>rotate(360deg)</code> は1回転を表します。
+            数値を変えることで回転する角度を調整できます。
+        </p>
+    </div>
+</article>
+
+<!-- 5 -->
+<article class="animation-item">
+    <div class="item-heading">
+        <h2>5. 拡大・縮小</h2>
+        <p>大きくなったり、小さくなったりする動き</p>
+    </div>
+
+    <div class="sample-area">
+        <div class="sample scale">拡大</div>
+    </div>
+
+    <div class="description">
+        <h3>どのような動き？</h3>
+        <p>
+            図形が小さくなったり大きくなったりします。
+            ボタンを目立たせたり、画像を強調したりするときに便利です。
+        </p>
+        <h3>使用したCSS</h3>
+        <span class="property">transform</span>
+        <span class="property">scale()</span>
+        <span class="property">animation</span>
+        <h3>ポイント</h3>
+        <p>
+            <code>scale(1)</code> は元の大きさ、
+            <code>scale(2)</code> は2倍の大きさを表します。
+        </p>
+    </div>
+</article>
+
+<!-- 6 -->
+<article class="animation-item">
+    <div class="item-heading">
+        <h2>6. 色の変化</h2>
+        <p>背景の色が少しずつ変わる動き</p>
+    </div>
+
+    <div class="sample-area">
+        <div class="sample color">色の変化</div>
+    </div>
+
+    <div class="description">
+        <h3>どのような動き？</h3>
+        <p>
+            図形の背景色が時間とともに変化します。
+            ページの装飾やボタンの強調などに使えます。
+        </p>
+        <h3>使用したCSS</h3>
+        <span class="property">background</span>
+        <span class="property">@keyframes</span>
+        <span class="property">animation</span>
+        <h3>ポイント</h3>
+        <p>
+            開始時、中間、終了時の色を指定することで、
+            色の変化を自由に設定できます。
+        </p>
+    </div>
+</article>
+
+<!-- 7 -->
+<article class="animation-item">
+    <div class="item-heading">
+        <h2>7. ホバー</h2>
+        <p>マウスを重ねると変化する動き</p>
+    </div>
+
+    <div class="sample-area">
+        <div class="sample hover-sample">触れてみよう</div>
+    </div>
+
+    <div class="description">
+        <h3>どのような動き？</h3>
+        <p>
+            マウスカーソルを図形の上に重ねると、
+            大きさや色、形が変化します。
+            ボタンやリンクを分かりやすくするためによく使われます。
+        </p>
+        <h3>使用したCSS</h3>
+        <span class="property">:hover</span>
+        <span class="property">transition</span>
+        <span class="property">transform</span>
+        <h3>ポイント</h3>
+        <p>
+            <code>:hover</code> はマウスが重なったときに適用されます。
+            この見本にマウスを重ねて動きを確認してください。
+        </p>
+    </div>
+</article>
+
+<!-- 8 -->
+<article class="animation-item">
+    <div class="item-heading">
+        <h2>8. 読み込み中の表示</h2>
+        <p>回転し続けて処理中であることを知らせる動き</p>
+    </div>
+
+    <div class="sample-area">
+        <div class="sample loading"></div>
+    </div>
+
+    <div class="description">
+        <h3>どのような動き？</h3>
+        <p>
+            円形の図形が回転し続けます。
+            ウェブサイトの読み込み中や、データの処理中であることを
+            利用者に伝えるために使われます。
+        </p>
+        <h3>使用したCSS</h3>
+        <span class="property">border</span>
+        <span class="property">border-radius</span>
+        <span class="property">transform</span>
+        <span class="property">rotate()</span>
+        <h3>ポイント</h3>
+        <p>
+            円の一部分だけ色を変えて回転させることで、
+            読み込み中であることを表現できます。
+        </p>
+    </div>
+</article>
 
 </section>
 
-<!-- 速度変更の解説 -->
-<section class="guide">
-
+<section class="speed-guide">
     <h2>アニメーションの速さを変更する方法</h2>
-
     <p>
-        CSSアニメーションの速さは、
-        <code>animation</code>というプロパティで変更できます。
-        数字の後ろに付いている「s」は秒を表しています。
+        CSSの <code>animation</code> の中にある秒数を変更すると、
+        動きの速さを調整できます。
     </p>
-
-    <div class="speed-code">
-        animation: slideIn 0.8s ease-in-out infinite alternate;
-    </div>
-
     <p>
-        今回はスライドインの速度を0.8秒に設定しています。
-        この「0.8s」の数字を変更すると、動く速さが変化します。
+        例えば <code>animation: slideIn 1.2s ease-in-out infinite alternate;</code>
+        の「1.2s」の部分を変更します。
     </p>
-
-    <div class="speed-list">
-        <div class="speed-item">
-            <strong>0.3秒</strong>
-            <span>素早い動き</span>
-        </div>
-        <div class="speed-item">
-            <strong>0.8秒</strong>
-            <span>標準的な動き</span>
-        </div>
-        <div class="speed-item">
-            <strong>2秒</strong>
-            <span>ゆっくりした動き</span>
-        </div>
-    </div>
-
-    <p style="margin-top:20px;">
-        <strong>覚えておこう！</strong><br>
-        秒数を小さくするとアニメーションは速くなり、
-        秒数を大きくするとゆっくりになります。
-        ただし、動きの種類や設定によって見え方は変わります。
+    <p>・0.3s：速い動き</p>
+    <p>・1.2s：標準的な動き</p>
+    <p>・2s：ゆっくりした動き</p>
+    <p>
+        実際に数値を書き換えて、動きの違いを比べてみましょう。
     </p>
-
 </section>
 
-<!-- まとめ -->
-<section class="summary">
-    <h2>学習のまとめ</h2>
-    <p>
-        CSSアニメーションを使うと、JavaScriptを使わなくても
-        Webページにさまざまな動きを追加できます。
-        今回学習したopacity、transform、transition、
-        animationなどは、実際のWeb制作でもよく使われる重要なCSSです。
-        それぞれの役割を理解し、組み合わせることで、
-        より魅力的で使いやすいWebページを作ることができます。
-    </p>
-</section>
+</main>
 
 <footer>
-    <span>CSSアニメーション図鑑</span>
-    <span>HTML / CSS のみで制作</span>
+    <p>CSSアニメーション図鑑 ｜ 動きの仕組みを学ぼう</p>
 </footer>
-
-</div>
 
 </body>
 </html>
-
