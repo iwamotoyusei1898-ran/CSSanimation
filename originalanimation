@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Night</title>
+
+<style>
+/* =========================
+   基本設定・色
+========================= */
+:root {
+    --sky-top: #07152f;
+    --sky-bottom: #233d65;
+    --snow-color: #f5faff;
+    --moon-color: #fff9dc;
+    --tree-dark: #064638;
+    --tree-light: #087052;
+    --gold: #ffe49a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--sky-top);
+    font-family: sans-serif;
+}
+
+/* =========================
+   夜空
+========================= */
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 500px;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        var(--sky-top) 0%,
+        #10294c 55%,
+        var(--sky-bottom) 100%
+    );
+}
+
+/* 遠くの山 */
+.mountains {
+    position: absolute;
+    bottom: 15%;
+    width: 100%;
+    height: 30%;
+    background: #182e4b;
+    clip-path: polygon(
+        0 80%, 12% 25%, 20% 65%,
+        34% 10%, 46% 75%, 60% 25%,
+        72% 70%, 85% 15%, 100% 75%,
+        100% 100%, 0 100%
+    );
+}
+
+.mountains::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #304966;
+    clip-path: polygon(
+        0 90%, 18% 40%, 30% 75%,
+        45% 30%, 58% 80%, 75% 35%,
+        88% 70%, 100% 40%,
+        100% 100%, 0 100%
+    );
+}
+
+/* =========================
+   月
+========================= */
+.moon {
+    position: absolute;
+    left: 9%;
+    top: 13%;
+    width: clamp(130px, 19vw, 250px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--moon-color);
+    box-shadow:
+        0 0 25px rgba(255, 249, 220, .55),
+        0 0 70px rgba(255, 249, 220, .3),
+        0 0 130px rgba(255, 249, 220, .15);
+    animation: moon-glow 7s ease-in-out infinite alternate;
+}
+
+.moon::before,
+.moon::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(190, 181, 148, .15);
+}
+
+.moon::before {
+    width: 19%;
+    height: 19%;
+    top: 24%;
+    left: 25%;
+}
+
+.moon::after {
+    width: 12%;
+    height: 12%;
+    bottom: 25%;
+    right: 23%;
+}
+
+@keyframes moon-glow {
+    from { box-shadow: 0 0 25px #fff9dc88, 0 0 65px #fff9dc33; }
+    to   { box-shadow: 0 0 38px #fff9dccc, 0 0 100px #fff9dc66; }
+}
+
+/* =========================
+   星
+========================= */
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 7px white;
+    animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.star:nth-child(3n) {
+    animation-duration: 4.5s;
+}
+
+.star:nth-child(4n) {
+    animation-delay: 1.5s;
+}
+
+@keyframes twinkle {
+    from { opacity: .25; transform: scale(.7); }
+    to   { opacity: 1; transform: scale(1.5); }
+}
+
+/* =========================
+   雪
+========================= */
+.snow {
+    position: absolute;
+    top: -15px;
+    color: white;
+    user-select: none;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -5vh, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: .9; }
+    90% { opacity: .8; }
+    100% {
+        transform: translate3d(45px, 110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 雪の結晶 */
+.crystal {
+    position: absolute;
+    top: -50px;
+    color: #dff6ff;
+    font-size: 22px;
+    opacity: .8;
+    text-shadow: 0 0 12px #b9eaff;
+    animation: crystal-fall linear infinite;
+}
+
+@keyframes crystal-fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .8; }
+    85% { opacity: .7; }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   雪原
+========================= */
+.ground {
+    position: absolute;
+    bottom: -8%;
+    left: -5%;
+    width: 110%;
+    height: 25%;
+    background: linear-gradient(
+        to bottom,
+        #eaf5ff,
+        #cbdbea
+    );
+    border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+    box-shadow: 0 -10px 40px #d9efff55;
+}
+
+/* =========================
+   クリスマスツリー
+========================= */
+.tree {
+    position: absolute;
+    z-index: 5;
+    right: 14%;
+    bottom: 11%;
+    width: clamp(190px, 29vw, 350px);
+    height: clamp(310px, 53vh, 560px);
+    filter: drop-shadow(0 10px 15px #06152a55);
+}
+
+.tree-star {
+    position: absolute;
+    top: -5%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: clamp(35px, 5vw, 55px);
+    text-shadow: 0 0 12px #ffdf73, 0 0 30px #ffdf73;
+    animation: star-glow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes star-glow {
+    from { text-shadow: 0 0 10px #ffdf73; }
+    to { text-shadow: 0 0 25px #fff2a8, 0 0 45px #ffdf73; }
+}
+
+.branch {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid var(--tree-light);
+    filter: drop-shadow(0 5px 3px #001e17);
+}
+
+.branch.one {
+    top: 3%;
+    border-left-width: 55px;
+    border-right-width: 55px;
+    border-bottom-width: 110px;
+}
+
+.branch.two {
+    top: 19%;
+    border-left-width: 90px;
+    border-right-width: 90px;
+    border-bottom-width: 145px;
+    border-bottom-color: var(--tree-dark);
+}
+
+.branch.three {
+    top: 38%;
+    border-left-width: 125px;
+    border-right-width: 125px;
+    border-bottom-width: 170px;
+}
+
+.branch.four {
+    top: 57%;
+    border-left-width: 160px;
+    border-right-width: 160px;
+    border-bottom-width: 175px;
+    border-bottom-color: var(--tree-dark);
+}
+
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 85px;
+    background: #75452b;
+    border-radius: 5px;
+}
+
+.ornament {
+    position: absolute;
+    z-index: 2;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #e84d53;
+    box-shadow: 0 0 12px currentColor;
+    animation: ornament-glow 3s ease-in-out infinite alternate;
+}
+
+.ornament.gold { background: #ffd76d; }
+.ornament.blue { background: #8cd9f6; }
+.ornament.red { background: #fa5960; }
+
+@keyframes ornament-glow {
+    from { filter: brightness(.8); }
+    to { filter: brightness(1.35); }
+}
+
+/* =========================
+   雪だるま
+========================= */
+.snowman {
+    position: absolute;
+    z-index: 6;
+    bottom: 11%;
+    right: 42%;
+    width: clamp(110px, 15vw, 190px);
+    height: clamp(200px, 31vh, 310px);
+    filter: drop-shadow(0 8px 10px #14283c44);
+}
+
+.snowman-body {
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 58%;
+    border-radius: 50%;
+    background: linear-gradient(120deg, #fff, #d8e8f4);
+    box-shadow: inset -12px -5px 20px #a9c2d4;
+}
+
+.snowman-head {
+    position: absolute;
+    bottom: 52%;
+    left: 24%;
+    width: 53%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(120deg, white, #dcebf5);
+    box-shadow: inset -7px -5px 12px #b7cadb;
+}
+
+.eye {
+    position: absolute;
+    top: 35%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #182b40;
+}
+
+.eye.left { left: 25%; }
+.eye.right { right: 25%; }
+
+.nose {
+    position: absolute;
+    top: 48%;
+    left: 43%;
+    width: 0;
+    height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 20px solid #ef9345;
+}
+
+.scarf {
+    position: absolute;
+    z-index: 3;
+    top: 38%;
+    left: 15%;
+    width: 70%;
+    height: 12px;
+    background: #bd3546;
+    border-radius: 10px;
+    transform: rotate(-5deg);
+}
+
+.scarf::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 70%;
+    width: 13px;
+    height: 48px;
+    background: #bd3546;
+    transform: rotate(-10deg);
+    border-radius: 0 0 6px 6px;
+}
+
+.hat {
+    position: absolute;
+    z-index: 4;
+    top: 7%;
+    left: 25%;
+    width: 50%;
+    height: 33px;
+    background: #27364e;
+    border-radius: 8px 8px 0 0;
+    transform: rotate(-5deg);
+}
+
+.hat::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: -15%;
+    width: 130%;
+    height: 9px;
+    background: white;
+    border-radius: 5px;
+}
+
+.button {
+    position: absolute;
+    left: 48%;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #53677a;
+}
+
+.button.one { top: 57%; }
+.button.two { top: 70%; }
+.button.three { top: 83%; }
+
+/* =========================
+   サンタとトナカイ
+========================= */
+.santa-flight {
+    position: absolute;
+    z-index: 4;
+    top: 17%;
+    left: 0;
+    width: 300px;
+    height: 100px;
+    opacity: 0;
+    animation: santa-travel 60s linear infinite;
+    pointer-events: none;
+}
+
+.santa-flight svg {
+    width: 100%;
+    height: 100%;
+    fill: #07101e;
+    filter: drop-shadow(0 0 4px #ffffff22);
+}
+
+@keyframes santa-travel {
+    0% {
+        transform: translateX(-350px) translateY(0);
+        opacity: 0;
+    }
+    4% { opacity: .85; }
+    17% {
+        transform: translateX(calc(100vw + 350px)) translateY(-35px);
+        opacity: .85;
+    }
+    18% { opacity: 0; }
+    100% {
+        transform: translateX(calc(100vw + 350px)) translateY(-35px);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   雪の地面の輝き
+========================= */
+.ground::before {
+    content: "";
+    position: absolute;
+    top: 10%;
+    left: 20%;
+    width: 60%;
+    height: 2px;
+    background: #fff;
+    opacity: .7;
+    box-shadow: 0 0 15px white;
+}
+
+/* =========================
+   スマートフォン対応
+========================= */
+@media (max-width: 600px) {
+    .moon {
+        left: 5%;
+        top: 12%;
+    }
+
+    .tree {
+        right: 1%;
+        bottom: 12%;
+        transform: scale(.85);
+        transform-origin: bottom right;
+    }
+
+    .snowman {
+        right: 42%;
+        bottom: 12%;
+        transform: scale(.8);
+        transform-origin: bottom center;
+    }
+
+    .santa-flight {
+        top: 22%;
+    }
+}
+
+/* =========================
+   動きを減らす設定
+========================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .santa-flight {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <!-- 月 -->
+    <div class="moon"></div>
+
+    <!-- 星 -->
+    <div class="stars" id="stars"></div>
+
+    <!-- サンタのそり -->
+    <div class="santa-flight">
+        <svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- トナカイ -->
+            <g transform="translate(150 35)">
+                <path d="M0 25 Q15 10 35 20 L45 35 L35 43 L15 37 Z"/>
+                <path d="M35 22 L48 8 L53 10 L43 27"/>
+                <path d="M48 9 L45 -2 L50 -8 L52 7"/>
+                <path d="M52 8 L61 0 L65 4 L55 14"/>
+                <path d="M17 36 L12 53 L17 54 L26 37"/>
+                <path d="M32 37 L37 52 L42 52 L40 33"/>
+                <path d="M0 25 L-12 15 L-17 20 L-5 31"/>
+                <path d="M12 20 Q-2 3 5 -5 L10 -3 L8 7 L20 15"/>
+                <path d="M9 3 L-2 -7 L2 -11 L14 -2"/>
+            </g>
+
+            <!-- そり -->
+            <g transform="translate(20 45)">
+                <path d="M10 28 L85 28 L72 43 L20 43 Z"/>
+                <path d="M4 47 Q35 60 90 48 L100 43" fill="none" stroke="#07101e" stroke-width="5"/>
+                <path d="M22 28 L30 43 M70 28 L76 43" stroke="#07101e" stroke-width="4"/>
+                <!-- サンタ -->
+                <circle cx="43" cy="8" r="12"/>
+                <path d="M30 9 Q25 -7 44 -12 Q58 -9 56 7 Z"/>
+                <path d="M31 15 Q40 26 53 15 L61 28 L27 28 Z"/>
+                <path d="M32 4 L50 4" stroke="#07101e" stroke-width="4"/>
+            </g>
+
+            <!-- 手綱 -->
+            <path d="M105 70 Q130 60 150 60" fill="none" stroke="#07101e" stroke-width="2"/>
+        </svg>
+    </div>
+
+    <!-- 山 -->
+    <div class="mountains"></div>
+
+    <!-- 雪原 -->
+    <div class="ground"></div>
+
+    <!-- 雪だるま -->
+    <div class="snowman">
+        <div class="hat"></div>
+        <div class="snowman-head">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="nose"></div>
+        </div>
+        <div class="scarf"></div>
+        <div class="snowman-body">
+            <div class="button one"></div>
+            <div class="button two"></div>
+            <div class="button three"></div>
+        </div>
+    </div>
+
+    <!-- クリスマスツリー -->
+    <div class="tree">
+        <div class="tree-star">★</div>
+        <div class="branch one"></div>
+        <div class="branch two"></div>
+        <div class="branch three"></div>
+        <div class="branch four"></div>
+        <div class="trunk"></div>
+
+        <!-- 飾り -->
+        <div class="ornament gold" style="top:23%;left:43%"></div>
+        <div class="ornament red" style="top:34%;left:25%"></div>
+        <div class="ornament blue" style="top:39%;left:65%"></div>
+        <div class="ornament gold" style="top:48%;left:42%"></div>
+        <div class="ornament red" style="top:55%;left:20%"></div>
+        <div class="ornament blue" style="top:59%;left:70%"></div>
+        <div class="ornament gold" style="top:67%;left:47%"></div>
+        <div class="ornament red" style="top:75%;left:30%"></div>
+        <div class="ornament blue" style="top:78%;left:65%"></div>
+    </div>
+
+    <!-- 雪 -->
+    <div id="snow-container"></div>
+    <div id="crystal-container"></div>
+
+</div>
+
+<script>
+/* 星を配置 */
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 75 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    star.style.width = (Math.random() * 2 + 1) + "px";
+    star.style.height = star.style.width;
+    stars.appendChild(star);
+}
+
+/* 雪を配置 */
+const snowContainer = document.getElementById("snow-container");
+
+for (let i = 0; i < 65; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "●";
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.fontSize = (Math.random() * 5 + 3) + "px";
+    snow.style.animationDuration = (Math.random() * 10 + 8) + "s";
+    snow.style.animationDelay = (Math.random() * 15) + "s";
+    snowContainer.appendChild(snow);
+}
+
+/* 雪の結晶を配置 */
+const crystalContainer = document.getElementById("crystal-container");
+
+for (let i = 0; i < 9; i++) {
+    const crystal = document.createElement("div");
+    crystal.className = "crystal";
+    crystal.textContent = "❄";
+    crystal.style.left = Math.random() * 100 + "%";
+    crystal.style.fontSize = (Math.random() * 15 + 15) + "px";
+    crystal.style.animationDuration = (Math.random() * 12 + 15) + "s";
+    crystal.style.animationDelay = (Math.random() * 20) + "s";
+    crystalContainer.appendChild(crystal);
+}
+</script>
+
+</body>
+</html>
