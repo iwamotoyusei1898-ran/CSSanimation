@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIMATION ARCHIVE | CSS図鑑</title>
+
+<style>
+/* =========================
+   BASE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Meiryo", sans-serif;
+    background: #ffffff;
+    color: #111111;
+    min-height: 100vh;
+    padding: 60px 7%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    padding-bottom: 45px;
+    border-bottom: 1px solid #dddddd;
+    margin-bottom: 55px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #777777;
+    margin-bottom: 22px;
+}
+
+header h1 {
+    font-size: clamp(38px, 7vw, 76px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    line-height: 1.05;
+}
+
+header h1 span {
+    display: block;
+    color: #999999;
+}
+
+header p {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.9;
+}
+
+/* =========================
+   SECTION TITLE
+========================= */
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.section-heading span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #888888;
+}
+
+/* =========================
+   GRID
+========================= */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+    background: #f5f5f5;
+    border: 1px solid #eeeeee;
+    padding: 24px 20px;
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.card:hover {
+    background: #111111;
+    color: #ffffff;
+    transform: translateY(-5px);
+}
+
+.card-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #888888;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin-top: 18px;
+    font-weight: 700;
+}
+
+.card-description {
+    font-size: 12px;
+    color: #777777;
+    margin-top: 9px;
+    line-height: 1.8;
+}
+
+.card:hover .card-description {
+    color: #bbbbbb;
+}
+
+/* =========================
+   DEMO AREA
+========================= */
+.demo {
+    height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+.sample {
+    width: 58px;
+    height: 58px;
+    background: #111111;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 4px;
+}
+
+/* ホバー時の見本 */
+.hover-sample {
+    transition: transform 0.4s ease,
+                background 0.4s ease,
+                border-radius 0.4s ease;
+    cursor: pointer;
+}
+
+.hover-sample:hover {
+    transform: scale(1.25) rotate(10deg);
+    background: #888888;
+    border-radius: 50%;
+}
+
+/* =========================
+   PROPERTY
+========================= */
+.property {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #dddddd;
+    font-family: monospace;
+    font-size: 10px;
+    color: #666666;
+    line-height: 1.8;
+}
+
+.card:hover .property {
+    border-color: #555555;
+    color: #cccccc;
+}
+
+/* =========================
+   01 FADE
+========================= */
+.fade {
+    animation: fadeIn 2s ease-in-out infinite alternate;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* =========================
+   02 SLIDE
+========================= */
+.slide {
+    animation: slideIn 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-30px); }
+    to { transform: translateX(30px); }
+}
+
+/* =========================
+   03 BOUNCE
+========================= */
+.bounce {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+}
+
+/* =========================
+   04 ROTATE
+========================= */
+.rotate {
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* =========================
+   05 SCALE
+========================= */
+.scale {
+    animation: scale 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes scale {
+    from { transform: scale(0.6); }
+    to { transform: scale(1.2); }
+}
+
+/* =========================
+   06 COLOR
+========================= */
+.color {
+    animation: colorChange 3s ease-in-out infinite alternate;
+}
+
+@keyframes colorChange {
+    0% { background: #111111; }
+    50% { background: #777777; }
+    100% { background: #dddddd; }
+}
+
+/* =========================
+   07 HOVER
+========================= */
+.hover-sample {
+    background: #111111;
+}
+
+/* =========================
+   08 LOADING
+========================= */
+.loading {
+    width: 52px;
+    height: 52px;
+    border: 5px solid #dddddd;
+    border-top-color: #111111;
+    border-radius: 50%;
+    animation: loading 1s linear infinite;
+}
+
+@keyframes loading {
+    to { transform: rotate(360deg); }
+}
+
+/* =========================
+   SPEED GUIDE
+========================= */
+.guide {
+    margin-top: 65px;
+    padding: 35px;
+    border: 1px solid #dddddd;
+}
+
+.guide-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #888888;
+    margin-bottom: 15px;
+}
+
+.guide h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.guide p {
+    font-size: 13px;
+    line-height: 2;
+    color: #666666;
+}
+
+.guide code {
+    background: #eeeeee;
+    padding: 3px 7px;
+    color: #111111;
+    font-family: monospace;
+}
+
+.speed-example {
+    background: #111111;
+    color: #ffffff;
+    padding: 18px;
+    margin: 20px 0;
+    overflow-x: auto;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid #dddddd;
+    display: flex;
+    justify-content: space-between;
+    color: #888888;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 30px 18px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        letter-spacing: -2px;
+    }
+
+    .guide {
+        padding: 22px;
+    }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="eyebrow">CSS STUDY PROJECT / 2026</div>
+
+    <h1>
+        ANIMATION
+        <span>ARCHIVE.</span>
+    </h1>
+
+    <p>
+        CSS ANIMATION COLLECTION<br>
+        CSSだけで表現する、8種類のアニメーション。
+    </p>
+</header>
+
+<main>
+
+<div class="section-heading">
+    <h2>Animation Collection</h2>
+    <span>01 — 08 / CSS EFFECTS</span>
+</div>
+
+<section class="gallery">
+
+    <article class="card">
+        <span class="card-number">01 / OPACITY</span>
+        <h3>Fade In</h3>
+        <p class="card-description">透明から徐々に表示される動き。</p>
+        <div class="demo">
+            <div class="sample fade">FADE</div>
+        </div>
+        <div class="property">opacity / animation</div>
+    </article>
+
+    <article class="card">
+        <span class="card-number">02 / TRANSLATE</span>
+        <h3>Slide In</h3>
+        <p class="card-description">左右に移動するアニメーション。</p>
+        <div class="demo">
+            <div class="sample slide">SLIDE</div>
+        </div>
+        <div class="property">transform / translateX()</div>
+    </article>
+
+    <article class="card">
+        <span class="card-number">03 / MOVEMENT</span>
+        <h3>Bounce</h3>
+        <p class="card-description">上下に弾むような動き。</p>
+        <div class="demo">
+            <div class="sample bounce">BOUNCE</div>
+        </div>
+        <div class="property">transform / translateY()</div>
+    </article>
+
+    <article class="card">
+        <span class="card-number">04 / ROTATION</span>
+        <h3>Rotate</h3>
+        <p class="card-description">360度回転するアニメーション。</p>
+        <div class="demo">
+            <div class="sample rotate">ROTATE</div>
+        </div>
+        <div class="property">transform / rotate()</div>
+    </article>
+
+    <article class="card">
+        <span class="card-number">05 / TRANSFORM</span>
+        <h3>Scale</h3>
+        <p class="card-description">拡大と縮小を繰り返す動き。</p>
+        <div class="demo">
+            <div class="sample scale">SCALE</div>
+        </div>
+        <div class="property">transform / scale()</div>
+    </article>
+
+    <article class="card">
+        <span class="card-number">06 / COLOR</span>
+        <h3>Color Change</h3>
+        <p class="card-description">白から黒へ色が変化する動き。</p>
+        <div class="demo">
+            <div class="sample color">COLOR</div>
+        </div>
+        <div class="property">background / @keyframes</div>
+    </article>
+
+    <article class="card">
+        <span class="card-number">07 / INTERACTION</span>
+        <h3>Hover Effect</h3>
+        <p class="card-description">マウスを乗せると形状が変化。</p>
+        <div class="demo">
+            <div class="sample hover-sample">HOVER</div>
+        </div>
+        <div class="property">:hover / transition</div>
+    </article>
+
+    <article class="card">
+        <span class="card-number">08 / LOADING</span>
+        <h3>Loading</h3>
+        <p class="card-description">読み込み中を表現する回転。</p>
+        <div class="demo">
+            <div class="loading"></div>
+        </div>
+        <div class="property">border / rotate()</div>
+    </article>
+
+</section>
+
+<section class="guide">
+    <div class="guide-label">CSS CUSTOMIZATION</div>
+
+    <h2>Animation Speed.</h2>
+
+    <p>
+        CSSの animation プロパティにある秒数を変更することで、
+        アニメーションの速度を調整できます。
+    </p>
+
+    <div class="speed-example">
+        animation: slideIn 0.8s ease-in-out infinite alternate;
+    </div>
+
+    <p>
+        <strong>0.3s</strong> → 速い　
+        <strong>0.8s</strong> → 標準　
+        <strong>2s</strong> → ゆっくり
+    </p>
+
+    <p>
+        今回は Slide In の速度を 0.8秒に設定しています。
+        数字を小さくすると速く、大きくすると遅くなります。
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <span>ANIMATION ARCHIVE</span>
+    <span>HTML / CSS ONLY</span>
+</footer>
+
+</div>
+
+</body>
+</html>
